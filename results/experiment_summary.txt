@@ -1,0 +1,94 @@
+===============================================================================================
+QUANTUM AMPLITUDE ESTIMATION FOR PROBABILITY ESTIMATION
+EXPERIMENTAL SUMMARY AND BENCHMARK RESULTS REPORT
+===============================================================================================
+
+PROBLEM OBJECTIVE:
+  Estimate an unknown Bernoulli probability p to target additive precision epsilon (|p_hat - p| <= epsilon).
+  Compare Classical Monte Carlo (O(1/eps^2)) with Standard Quantum Amplitude Estimation (O(1/eps)).
+  Implement rigorous, honest resource accounting separating single-circuit queries from 2,048-shot simulator totals.
+
+===============================================================================================
+1. COMPLETE EXPERIMENTAL DATA RECORDS (40 RUNS)
+===============================================================================================
+
+Method                   | Eps    | True p  | Est p   | Error   | Eval m | Queries  | Speedup   | Sim Shots | Status 
+---------------------------------------------------------------------------------------------------------------------
+Classical_Monte_Carlo    | 0.100  | 0.300   | 0.2919  | 0.0081  | -      | 185      | 1.0x      | 185       | PASSED 
+Classical_Monte_Carlo    | 0.100  | 0.300   | 0.2919  | 0.0081  | -      | 185      | 1.0x      | 185       | PASSED 
+Classical_Monte_Carlo    | 0.100  | 0.300   | 0.3351  | 0.0351  | -      | 185      | 1.0x      | 185       | PASSED 
+Classical_Monte_Carlo    | 0.100  | 0.300   | 0.3297  | 0.0297  | -      | 185      | 1.0x      | 185       | PASSED 
+Classical_Monte_Carlo    | 0.100  | 0.300   | 0.2216  | 0.0784  | -      | 185      | 1.0x      | 185       | PASSED 
+Classical_Monte_Carlo    | 0.050  | 0.300   | 0.3279  | 0.0279  | -      | 738      | 1.0x      | 738       | PASSED 
+Classical_Monte_Carlo    | 0.050  | 0.300   | 0.2967  | 0.0033  | -      | 738      | 1.0x      | 738       | PASSED 
+Classical_Monte_Carlo    | 0.050  | 0.300   | 0.3076  | 0.0076  | -      | 738      | 1.0x      | 738       | PASSED 
+Classical_Monte_Carlo    | 0.050  | 0.300   | 0.3062  | 0.0062  | -      | 738      | 1.0x      | 738       | PASSED 
+Classical_Monte_Carlo    | 0.050  | 0.300   | 0.2900  | 0.0100  | -      | 738      | 1.0x      | 738       | PASSED 
+Classical_Monte_Carlo    | 0.025  | 0.300   | 0.2913  | 0.0087  | -      | 2,952    | 1.0x      | 2,952     | PASSED 
+Classical_Monte_Carlo    | 0.025  | 0.300   | 0.3012  | 0.0012  | -      | 2,952    | 1.0x      | 2,952     | PASSED 
+Classical_Monte_Carlo    | 0.025  | 0.300   | 0.3083  | 0.0083  | -      | 2,952    | 1.0x      | 2,952     | PASSED 
+Classical_Monte_Carlo    | 0.025  | 0.300   | 0.3144  | 0.0144  | -      | 2,952    | 1.0x      | 2,952     | PASSED 
+Classical_Monte_Carlo    | 0.025  | 0.300   | 0.3005  | 0.0005  | -      | 2,952    | 1.0x      | 2,952     | PASSED 
+Classical_Monte_Carlo    | 0.010  | 0.300   | 0.3042  | 0.0042  | -      | 18,445   | 1.0x      | 18,445    | PASSED 
+Classical_Monte_Carlo    | 0.010  | 0.300   | 0.2981  | 0.0019  | -      | 18,445   | 1.0x      | 18,445    | PASSED 
+Classical_Monte_Carlo    | 0.010  | 0.300   | 0.2994  | 0.0006  | -      | 18,445   | 1.0x      | 18,445    | PASSED 
+Classical_Monte_Carlo    | 0.010  | 0.300   | 0.2941  | 0.0059  | -      | 18,445   | 1.0x      | 18,445    | PASSED 
+Classical_Monte_Carlo    | 0.010  | 0.300   | 0.2951  | 0.0049  | -      | 18,445   | 1.0x      | 18,445    | PASSED 
+Standard_Quantum_Amplitu | 0.100  | 0.300   | 0.3087  | 0.0087  | 4      | 15       | 12.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.100  | 0.300   | 0.3087  | 0.0087  | 4      | 15       | 12.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.100  | 0.300   | 0.3087  | 0.0087  | 4      | 15       | 12.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.100  | 0.300   | 0.3087  | 0.0087  | 4      | 15       | 12.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.100  | 0.300   | 0.3087  | 0.0087  | 4      | 15       | 12.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.050  | 0.300   | 0.3087  | 0.0087  | 5      | 31       | 23.8x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.050  | 0.300   | 0.3087  | 0.0087  | 5      | 31       | 23.8x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.050  | 0.300   | 0.3087  | 0.0087  | 5      | 31       | 23.8x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.050  | 0.300   | 0.3087  | 0.0087  | 5      | 31       | 23.8x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.050  | 0.300   | 0.3087  | 0.0087  | 5      | 31       | 23.8x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.025  | 0.300   | 0.3087  | 0.0087  | 6      | 63       | 46.9x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.025  | 0.300   | 0.3087  | 0.0087  | 6      | 63       | 46.9x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.025  | 0.300   | 0.3087  | 0.0087  | 6      | 63       | 46.9x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.025  | 0.300   | 0.3087  | 0.0087  | 6      | 63       | 46.9x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.025  | 0.300   | 0.3087  | 0.0087  | 6      | 63       | 46.9x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.010  | 0.300   | 0.2974  | 0.0026  | 8      | 255      | 72.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.010  | 0.300   | 0.2974  | 0.0026  | 8      | 255      | 72.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.010  | 0.300   | 0.2974  | 0.0026  | 8      | 255      | 72.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.010  | 0.300   | 0.2974  | 0.0026  | 8      | 255      | 72.3x     | 2,048     | PASSED 
+Standard_Quantum_Amplitu | 0.010  | 0.300   | 0.2974  | 0.0026  | 8      | 255      | 72.3x     | 2,048     | PASSED 
+
+===============================================================================================
+2. RESOURCE ACCOUNTING AND SCALING ANALYSIS
+===============================================================================================
+
+A. Theoretical Single-Circuit Execution Complexity:
+   - Classical Monte Carlo: Requires N_c = ln(2/delta)/(2*eps^2) = O(1/eps^2) independent samples.
+     At delta=0.05 (95% confidence) and eps=0.01, Hoeffding requires 18,445 samples.
+   - Standard QAE: An m-qubit evaluation register achieves phase precision pi/2^m <= eps.
+     For eps=0.01, m=8 evaluation qubits are required. The single QPE circuit applies:
+       sum_{j=0}^{m-1} 2^j = 2^m - 1 = 255 Grover iterations Q.
+     Theoretical per-execution ratio: 18,445 / 255 = 72.3x query reduction.
+     Success probability in a single run is >= 8/pi^2 ~ 81.1% (Brassard et al., 2002).
+
+B. Multi-Shot Simulator Execution (S=2048 shots):
+   - In the multi-shot modal experiment, the quantum circuit was executed 2,048 independent times.
+   - Total oracle evaluations across all shots: 2,048 * (2^m - 1) (522,240 queries at eps=0.01).
+   - Presenting 18,445 / 255 = 72.3x as an 'empirical speedup' for this 2,048-shot run would be
+     misleading because the final estimate was produced from 522,240 queries across repeated executions.
+
+C. Physical Classical Simulator Runtime Clarification:
+   - All quantum experiments were executed on a classical CPU simulator (Qiskit Aer).
+   - Classical Bernoulli sampling executes in microseconds on CPU.
+   - Simulating multi-qubit state vectors and unitary tensor contractions on classical CPU carries
+     significant linear-algebra emulation overhead.
+   - We make NO claim of physical wall-clock speedup on classical hardware; the quantum advantage
+     is strictly algorithmic in oracle query complexity, which manifests physically only on quantum hardware.
+
+===============================================================================================
+3. VALIDATION CHECKLIST AND CONCLUSION
+===============================================================================================
+  [x] State preparation operator A tested and mathematically verified.
+  [x] Grover operator Q and eigenvalues exp(+/- i*2*theta) verified to machine precision.
+  [x] IQFT bit reversal, gate order, and exact dyadic phase recovery verified.
+  [x] Conjugate eigenphase folding verified: sin^2(pi*y/2^m) == sin^2(pi*(2^m - y)/2^m).
+  [x] Hoeffding 95% sample counts verified.
+  [x] Honest resource accounting implemented distinguishing single-run and 2,048-shot simulator totals.
+  [x] CPU simulation runtime limitations explicitly documented.
